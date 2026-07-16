@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Sandra Burbano | Ortodoncia y Ortopedia Infantil en Guayaquil</title>
+  <meta name="description" content="Especialistas en sonrisas sanas para niños y adolescentes. Ortopedia maxilar, brackets y alineadores en Guayaquil con la Dra. Sandra Burbano." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    :root {
+      --color-primary: #E91E63; /* Rosa divertido y amable */
+      --color-primary-light: #F48FB1;
+      --color-primary-dark: #C2185B;
+      
+      --color-accent: #2196F3; /* Azul claro para balancear */
+      --color-accent-light: #90CAF9;
+      --color-accent-dark: #1976D2;
+      
+      --color-bg: #FFFFFF;
+      --color-surface-pink: #FFF0F5; /* Fondo rosa muy suave */
+      --color-surface-blue: #E3F2FD; /* Fondo azul muy suave */
+      --color-white: #FFFFFF;
+      
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-border: #EEEEEE;
+      
+      --font-title: 'Fredoka', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+      
+      --radius: 24px; /* Bordes muy redondeados (amigables para niños) */
+      --radius-sm: 16px;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --shadow-sm: 0 4px 15px rgba(233, 30, 99, 0.08);
+      --shadow-card: 0 10px 30px rgba(233, 30, 99, 0.12);
+      --shadow-hover: 0 15px 40px rgba(33, 150, 243, 0.2);
+      
+      --max-width: 1100px;
+      --header-height: 90px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; outline: none; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+    .section-tag { font-family: var(--font-title); font-size: 14px; color: var(--color-accent-dark); background: var(--color-surface-blue); padding: 8px 20px; border-radius: 50px; display: inline-block; margin-bottom: 15px; letter-spacing: 1px; }
+    .section-title { font-family: var(--font-title); font-size: clamp(32px, 4vw, 42px); color: var(--color-primary); line-height: 1.2; margin-bottom: 20px; }
+    .section-title span { color: var(--color-accent); }
+    .text-center { text-align: center; }
+
+    .btn-primary, .btn-accent, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 35px; font-family: var(--font-title); font-size: 16px; transition: all var(--transition); cursor: pointer; border-radius: 50px; letter-spacing: 0.5px; }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); box-shadow: 0 6px 15px rgba(233, 30, 99, 0.3); }
+    .btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4); }
+    
+    .btn-accent { background: var(--color-accent); color: var(--color-white); box-shadow: 0 6px 15px rgba(33, 150, 243, 0.3); }
+    .btn-accent:hover { background: var(--color-accent-dark); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(33, 150, 243, 0.4); }
+    
+    .btn-secondary { background: var(--color-surface-pink); color: var(--color-primary-dark); }
+    .btn-secondary:hover { background: var(--color-primary-light); color: var(--color-white); transform: translateY(-3px); }
+
+    /* ===== HEADER ===== */
+    .header { position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 2px solid var(--color-surface-pink); height: var(--header-height); display: flex; align-items: center; }
+    .header .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 45px; height: 45px; background: var(--color-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: 24px; transform: rotate(-10deg); }
+    .logo-text { font-family: var(--font-title); font-size: 24px; color: var(--color-primary); line-height: 1.1; }
+    .logo-text span { display: block; font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-top: 2px; }
+    
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav-link { font-family: var(--font-title); font-size: 16px; color: var(--color-text-light); transition: color var(--transition); }
+    .nav-link:hover, .nav-link--active { color: var(--color-primary); }
+    .nav-cta { background: var(--color-accent); color: var(--color-white); padding: 12px 25px; border-radius: 50px; font-family: var(--font-title); font-size: 15px; transition: all var(--transition); box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3); }
+    .nav-cta:hover { background: var(--color-accent-dark); transform: scale(1.05); }
+    
+    .menu-toggle { display: none; flex-direction: column; gap: 6px; padding: 8px; z-index: 1001; }
+    .menu-toggle span { display: block; width: 30px; height: 4px; background: var(--color-primary); border-radius: 4px; transition: all var(--transition); }
+    .menu-toggle.is-active span:nth-child(1) { transform: rotate(45deg) translate(7px, 7px); }
+    .menu-toggle.is-active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.is-active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+    .nav-mobile { position: fixed; top: 0; right: -100%; width: 300px; height: 100dvh; background: var(--color-white); padding: 100px 30px 40px; box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: right 0.4s ease; z-index: 999; display: flex; flex-direction: column; gap: 20px; border-left: 10px solid var(--color-primary-light); }
+    .nav-mobile.is-open { right: 0; }
+    .nav-mobile .nav-link { font-size: 18px; padding: 10px 0; border-bottom: 2px dashed var(--color-surface-pink); }
+    .nav-overlay { position: fixed; inset: 0; background: rgba(233,30,99,0.3); z-index: 998; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(3px); }
+    .nav-overlay.is-visible { opacity: 1; visibility: visible; }
+
+    /* ===== VIEWS (SPA) ===== */
+    .view { display: none; animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .view--active { display: block; }
+    @keyframes bounceIn { 
+      0% { opacity: 0; transform: scale(0.95) translateY(20px); } 
+      100% { opacity: 1; transform: scale(1) translateY(0); } 
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero { 
+      padding: 60px 0 100px; 
+      position: relative; 
+      background-color: var(--color-surface-pink);
+      background-image: radial-gradient(var(--color-primary-light) 2px, transparent 2px), radial-gradient(var(--color-primary-light) 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      overflow: hidden;
+    }
+    .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .hero-content { padding-right: 20px; position: relative; z-index: 10; }
+    .hero h1 { font-family: var(--font-title); font-size: clamp(38px, 5vw, 56px); color: var(--color-primary); line-height: 1.1; margin-bottom: 25px; }
+    .hero h1 span { color: var(--color-accent); display: block; }
+    .hero-desc { font-size: 18px; color: var(--color-text-light); margin-bottom: 35px; line-height: 1.7; font-weight: 500; }
+    
+    .hero-image-wrapper { position: relative; padding: 15px; }
+    .hero-image { width: 100%; border-radius: 40px; box-shadow: var(--shadow-card); position: relative; z-index: 2; border: 10px solid var(--color-white); transform: rotate(2deg); transition: var(--transition); }
+    .hero-image-wrapper::before { content: ''; position: absolute; inset: 0; border: 3px dashed var(--color-primary); border-radius: 50px; transform: rotate(-2deg); z-index: 1; transition: var(--transition); }
+    .hero-image-wrapper:hover::before { transform: rotate(0deg); }
+    .hero-image-wrapper:hover .hero-image { transform: rotate(0deg); }
+    
+    .decor-circle { position: absolute; background: var(--color-accent-light); border-radius: 50%; opacity: 0.3; z-index: 0; }
+    .decor-1 { width: 300px; height: 300px; top: -50px; right: -50px; }
+    .decor-2 { width: 150px; height: 150px; bottom: -20px; left: -20px; background: var(--color-primary-light); }
+
+    /* ===== SERVICES PREVIEW ===== */
+    .services-section { padding: 100px 0; background: var(--color-white); }
+    .services-header { text-align: center; max-width: 650px; margin: 0 auto 50px; }
+    
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .service-card { background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; transition: all var(--transition); border: 3px solid var(--color-surface-pink); cursor: pointer; text-align: center; }
+    .service-card:hover { transform: translateY(-10px); border-color: var(--color-primary-light); box-shadow: var(--shadow-hover); }
+    .service-img { height: 200px; width: 100%; object-fit: cover; }
+    .service-content { padding: 30px 20px; }
+    .service-icon { width: 60px; height: 60px; background: var(--color-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: -60px auto 15px; position: relative; border: 4px solid var(--color-white); }
+    .service-card:nth-child(even) .service-icon { background: var(--color-accent); }
+    .service-card:nth-child(even) { border-color: var(--color-surface-blue); }
+    .service-card:nth-child(even):hover { border-color: var(--color-accent-light); }
+    
+    .service-content h3 { font-family: var(--font-title); font-size: 22px; color: var(--color-text); margin-bottom: 12px; }
+    .service-content p { color: var(--color-text-light); margin-bottom: 20px; font-size: 15px; }
+    .service-link { display: inline-block; font-family: var(--font-title); font-size: 15px; color: var(--color-primary); }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section { padding: 100px 0; background: var(--color-surface-blue); border-radius: 60px 0 60px 0; margin: 0 20px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+    .about-image-col img { width: 100%; border-radius: var(--radius); border: 8px solid var(--color-white); box-shadow: var(--shadow-sm); transform: rotate(-2deg); }
+    
+    .about-text-col p { font-size: 17px; color: var(--color-text-light); margin-bottom: 20px; font-weight: 500; }
+    .about-features { display: flex; gap: 20px; margin-top: 30px; }
+    .a-feature { display: flex; align-items: center; gap: 10px; font-family: var(--font-title); color: var(--color-accent-dark); font-size: 16px; background: var(--color-white); padding: 10px 20px; border-radius: 50px; }
+    .a-feature i { color: var(--color-primary); font-size: 20px; }
+
+    /* ===== FAQ SECTION (ESTRATEGIA PADRES) ===== */
+    .faq-section { padding: 100px 0; background: var(--color-white); }
+    .faq-header { text-align: center; max-width: 700px; margin: 0 auto 50px; }
+    .faq-grid { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    
+    details { background: var(--color-surface-pink); border-radius: var(--radius-sm); transition: all 0.3s; overflow: hidden; border: 2px solid transparent; }
+    details[open] { background: var(--color-white); border-color: var(--color-primary-light); box-shadow: var(--shadow-sm); }
+    
+    summary { padding: 25px; font-family: var(--font-title); font-size: 18px; color: var(--color-primary-dark); cursor: pointer; position: relative; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '\f078'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--color-accent); transition: 0.3s; }
+    details[open] summary::after { transform: rotate(180deg); }
+    
+    .faq-content { padding: 0 25px 25px; color: var(--color-text-light); font-size: 16px; line-height: 1.7; font-weight: 500; }
+
+    /* ===== PAGE HEADERS ===== */
+    .page-header { 
+      padding: 130px 0 90px; 
+      color: var(--color-white); 
+      text-align: center; 
+      background-size: cover; 
+      background-position: center; 
+      position: relative;
+      border-radius: 0 0 40px 40px;
+    }
+    .page-header::before {
+      content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(233, 30, 99, 0.85) 0%, rgba(33, 150, 243, 0.85) 100%); border-radius: 0 0 40px 40px;
+    }
+    .page-header .container { position: relative; z-index: 10; }
+    .page-header h1 { font-family: var(--font-title); font-size: 48px; margin-bottom: 15px; }
+    .page-header p { font-size: 18px; max-width: 600px; margin: 0 auto; font-weight: 600; }
+    
+    .header-nosotros { background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2000'); }
+    .header-servicios { background-image: url('https://images.unsplash.com/photo-1590650153705-04ea1e6be4b3?q=80&w=2000'); }
+    .header-contacto { background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2000'); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(33, 150, 243, 0.6); z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+    .modal-overlay.is-visible { opacity: 1; visibility: visible; }
+    
+    .modal-content { background: var(--color-white); border-radius: var(--radius); max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; transform: scale(0.9); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+    .modal-overlay.is-visible .modal-content { transform: scale(1); }
+    
+    .modal-content::-webkit-scrollbar { width: 8px; }
+    .modal-content::-webkit-scrollbar-track { background: var(--color-surface-pink); border-radius: 0 24px 24px 0; }
+    .modal-content::-webkit-scrollbar-thumb { background: var(--color-primary-light); border-radius: 10px; }
+
+    .modal-close { position: absolute; top: 20px; right: 20px; width: 45px; height: 45px; background: var(--color-surface-blue); color: var(--color-accent-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; z-index: 20; transition: all 0.3s; }
+    .modal-close:hover { background: var(--color-primary); color: var(--color-white); transform: rotate(90deg); }
+    
+    .modal-body { padding: 50px; }
+    .modal-body h2 { font-family: var(--font-title); font-size: 32px; color: var(--color-primary); margin-bottom: 15px; }
+    .modal-body p.modal-desc { color: var(--color-text-light); font-size: 16px; margin-bottom: 30px; font-weight: 500; }
+    
+    .modal-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+    .modal-gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-sm); }
+
+    .modal-features { background: var(--color-surface-pink); padding: 30px; border-radius: var(--radius-sm); }
+    .modal-features h4 { font-family: var(--font-title); font-size: 20px; color: var(--color-primary-dark); margin-bottom: 15px; }
+    .modal-features ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-features li { position: relative; padding-left: 30px; color: var(--color-text); font-weight: 500; font-size: 15px; }
+    .modal-features li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 2px; color: var(--color-primary); }
+
+    /* ===== CONTACTO ===== */
+    .contact-page-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 80px 0; }
+    .contact-form-box { background: var(--color-white); padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-card); border: 4px solid var(--color-surface-pink); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--color-text); font-family: var(--font-body); }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 15px; border: 2px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body); background: var(--color-bg); transition: 0.3s; font-size: 15px; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--color-accent); background: var(--color-surface-blue); }
+    
+    .contact-info-box h3 { font-family: var(--font-title); font-size: 30px; color: var(--color-primary); margin-bottom: 30px; }
+    .info-item { display: flex; gap: 20px; margin-bottom: 30px; background: var(--color-surface-blue); padding: 20px; border-radius: var(--radius-sm); }
+    .info-item .icon { width: 50px; height: 50px; background: var(--color-accent); color: var(--color-white); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .info-item h4 { font-family: var(--font-title); font-size: 18px; margin-bottom: 5px; color: var(--color-accent-dark); }
+    .info-item p { color: var(--color-text); font-weight: 600; font-size: 15px; }
+
+    /* WIDGETS FLOTANTES */
+    .floating-widgets { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; }
+    .btn-floating { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; box-shadow: 0 8px 20px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.3s; }
+    .btn-floating:hover { transform: scale(1.1) rotate(10deg); }
+    .btn-whatsapp { background-color: #25D366; }
+    
+    /* FOOTER */
+    .footer { background: var(--color-primary-dark); color: var(--color-white); padding: 80px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 50px; margin-bottom: 50px; }
+    .footer-brand .logo-text { color: var(--color-white); margin-bottom: 15px; }
+    .footer-brand .logo-text span { color: var(--color-primary-light); }
+    .footer-brand p { color: rgba(255,255,255,0.8); margin-bottom: 25px; max-width: 350px; font-weight: 500; line-height: 1.6; }
+    .footer-title { font-family: var(--font-title); font-size: 20px; margin-bottom: 20px; color: var(--color-white); }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: rgba(255,255,255,0.8); font-weight: 600; transition: 0.3s; }
+    .footer-links a:hover { color: var(--color-accent-light); padding-left: 5px; }
+    .contact-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; color: rgba(255,255,255,0.9); font-weight: 600; }
+    .contact-list i { color: var(--color-accent-light); font-size: 18px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { padding-right: 0; }
+      .hero-desc { margin: 0 auto 30px; }
+      .hero-image { max-width: 600px; margin: 0 auto; }
+      .decor-circle { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-section { border-radius: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .contact-page-wrapper { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .menu-toggle { display: flex; }
+      .hero h1 { font-size: 34px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .page-header h1 { font-size: 36px; }
+      .modal-gallery { grid-template-columns: 1fr; }
+      .modal-features ul { grid-template-columns: 1fr; }
+      .about-features { flex-direction: column; }
+      .about-text-col { padding: 0 5%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="#/inicio" class="logo" onclick="app.navigate('inicio')" style="display: flex; align-items: center; gap: 10px;">
+        <img src="logo.png" style="height: 45px; width: auto; object-fit: contain;">
+        <div class="logo-text">Dra. Sandra Burbano<span>Ortodoncia & Ortopedia Infantil</span></div>
+      </a>
+
+      <nav class="nav">
+        <a href="#/inicio" class="nav-link nav-link--active" data-link="inicio">Inicio</a>
+        <a href="#/nosotros" class="nav-link" data-link="nosotros">Conócenos</a>
+        <a href="#/tratamientos" class="nav-link" data-link="tratamientos">Tratamientos</a>
+        <a href="#/contacto" class="nav-cta" data-link="contacto">Reservar Cita</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav-mobile" id="navMobile">
+    <a href="#/inicio" class="nav-link nav-link--active" data-link="inicio">Inicio</a>
+    <a href="#/nosotros" class="nav-link" data-link="nosotros">Conócenos</a>
+    <a href="#/tratamientos" class="nav-link" data-link="tratamientos">Tratamientos</a>
+    <a href="#/contacto" class="btn-primary" data-link="contacto" style="margin-top:20px;">Reservar Cita</a>
+  </nav>
+
+  <!-- ROUTER PRINCIPAL -->
+  <main id="app">
+
+    <!-- INICIO -->
+    <div class="view view--active" id="view-inicio">
+      
+      <!-- Hero -->
+      <section class="hero">
+        <div class="decor-circle decor-1"></div>
+        <div class="decor-circle decor-2"></div>
+        <div class="container">
+          <div class="hero-content">
+            <span class="section-tag">Odontopediatría & Ortodoncia</span>
+            <h1>Construimos sonrisas <span>sanas y felices.</span></h1>
+            <p class="hero-desc">Papás tranquilos, niños sin miedo. Corregimos el crecimiento de los huesos maxilares y la posición de los dientes de tus hijos con tratamientos amigables, modernos y efectivos en Guayaquil.</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+              <a href="#/contacto" class="btn-primary" data-link="contacto">Agendar Valoración Infantil</a>
+              <a href="#/tratamientos" class="btn-secondary" data-link="tratamientos">Ver Tratamientos</a>
+            </div>
+          </div>
+
+          <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1000&auto=format&fit=crop" alt="Niño sonriendo con brackets" class="hero-image">
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Preview -->
+      <section class="services-section">
+        <div class="container">
+          <div class="services-header">
+            <span class="section-tag">Especialidades</span>
+            <h2 class="section-title">Soluciones a <span>su medida</span></h2>
+            <p style="color: var(--color-text-light); font-weight: 500;">Desde la prevención en edades tempranas hasta la corrección en adolescentes.</p>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-card" onclick="openModal('ortopedia')">
+              <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=600" alt="Ortopedia Maxilar" class="service-img">
+              <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+                <h3>Ortopedia Maxilar (Niños)</h3>
+                <p>Aparatología removible o fija para guiar el correcto crecimiento de los huesos de la cara antes de que los problemas empeoren.</p>
+                <div class="service-link">Saber más <i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </div>
+            
+            <div class="service-card" onclick="openModal('brackets')">
+              <img src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?q=80&w=600" alt="Brackets Adolescentes" class="service-img">
+              <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-face-smile"></i></div>
+                <h3>Ortodoncia (Adolescentes)</h3>
+                <p>Brackets metálicos tradicionales o estéticos de zafiro. Corregimos dientes chuecos y problemas de mordida para toda la vida.</p>
+                <div class="service-link">Saber más <i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </div>
+
+            <div class="service-card" onclick="openModal('alineadores')">
+              <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=600" alt="Alineadores Invisibles" class="service-img">
+              <div class="service-content">
+                <div class="service-icon"><i class="fa-solid fa-magic"></i></div>
+                <h3>Alineadores Invisibles</h3>
+                <p>La alternativa sin alambres. Placas transparentes removibles súper cómodas para adolescentes que buscan máxima estética.</p>
+                <div class="service-link">Saber más <i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Preview -->
+      <section class="about-section">
+        <div class="container about-grid">
+          <div class="about-image-col">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800" alt="Dra. Sandra Burbano atendiendo a un paciente">
+          </div>
+
+          <div class="about-text-col">
+            <span class="section-tag" style="background: var(--color-white);">Tu Especialista de Confianza</span>
+            <h2 class="section-title">El dentista ya <span>no da miedo.</span></h2>
+            <p>Sabemos que llevar a tus hijos al dentista puede ser un desafío. Por eso, hemos creado un ambiente donde los niños se sienten seguros, escuchados y entretenidos.</p>
+            <p>La Dra. Sandra Burbano combina su sólida formación en Ortodoncia y Ortopedia Maxilofacial con una paciencia infinita y vocación pediátrica, asegurando diagnósticos tempranos que evitarán tratamientos dolorosos o cirugías en la adultez.</p>
+            
+            <div class="about-features">
+              <div class="a-feature"><i class="fa-solid fa-heart"></i> Trato Empático</div>
+              <div class="a-feature"><i class="fa-solid fa-star"></i> Entorno Divertido</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION PARA PADRES -->
+      <section class="faq-section">
+        <div class="container">
+          <div class="faq-header">
+            <span class="section-tag">Guía para Padres</span>
+            <h2 class="section-title">Preguntas <span>Frecuentes</span></h2>
+            <p style="color: var(--color-text-light); font-weight: 500;">Aclaramos todas tus dudas sobre el desarrollo dental de tus hijos.</p>
+          </div>
+
+          <div class="faq-grid">
+            <details>
+              <summary>¿A qué edad debo llevar a mi hijo a su primera cita de ortodoncia?</summary>
+              <div class="faq-content">
+                La Asociación Americana de Ortodoncia recomienda que la primera evaluación se realice a los <strong>7 años</strong>. A esta edad, los dientes permanentes comienzan a salir y podemos detectar problemas de crecimiento en la mandíbula o falta de espacio, interceptándolos antes de que se vuelvan graves.
+              </div>
+            </details>
+            
+            <details>
+              <summary>¿Cuál es la diferencia entre Ortopedia Maxilar y Ortodoncia?</summary>
+              <div class="faq-content">
+                La <strong>Ortopedia Maxilar</strong> se usa en niños en etapa de crecimiento (aprox. 6 a 11 años) para corregir y guiar el desarrollo de los huesos de la cara (ensanchar el paladar, estimular o frenar el crecimiento de la mandíbula). La <strong>Ortodoncia</strong> (brackets) se enfoca principalmente en mover y alinear los dientes una vez que ya han erupcionado.
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Ponerle brackets a mi hijo le va a doler?</summary>
+              <div class="faq-content">
+                La colocación de los brackets <strong>no duele en absoluto</strong>. Sin embargo, es normal que durante los primeros 3 a 5 días después de colocarlos (o ajustarlos) sientan una ligera presión o sensibilidad al morder. Recetamos analgésicos suaves y cera de ortodoncia para que este periodo de adaptación sea súper llevadero.
+              </div>
+            </details>
+
+            <details>
+              <summary>¿Cuánto dura un tratamiento de ortodoncia en adolescentes?</summary>
+              <div class="faq-content">
+                Depende completamente de la complejidad del caso. En promedio, los tratamientos duran entre <strong>12 y 24 meses</strong>. El éxito y la rapidez del tratamiento también dependen en gran medida de la colaboración del paciente (asistir a sus controles, cuidar de no despegar los brackets y usar las ligas si se le indican).
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- NOSOTROS -->
+    <div class="view" id="view-nosotros">
+      <div class="page-header header-nosotros">
+        <div class="container">
+          <span class="section-tag" style="background: rgba(255,255,255,0.9); color: var(--color-primary);">Nuestra Clínica</span>
+          <h1>Atención con mucho amor</h1>
+          <p>Instalaciones diseñadas para la tranquilidad de los papás y la diversión de los peques.</p>
+        </div>
+      </div>
+      <div class="container" style="padding-top: 80px; padding-bottom: 80px;">
+        
+        <div class="about-grid" style="margin-bottom: 60px;">
+          <div class="about-text-col">
+            <h2 class="section-title">Prevenir a tiempo <span>es el mejor regalo.</span></h2>
+            <p>Muchos problemas severos de mordida en adultos (como mandíbulas desviadas o dientes montados extremos) pudieron solucionarse fácilmente durante la niñez con un aparato de ortopedia sencillo.</p>
+            <p>Esa es nuestra misión: diagnosticar tempranamente cualquier anomalía en el desarrollo dental de tu hijo, aplicando la ciencia médica con muchísima empatía para que su paso por la clínica sea un recuerdo bonito.</p>
+          </div>
+          <div class="about-image-col">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000&auto=format&fit=crop" alt="Consultorio amigable">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRATAMIENTOS -->
+    <div class="view" id="view-tratamientos">
+      <div class="page-header header-servicios">
+        <div class="container">
+          <span class="section-tag" style="background: rgba(255,255,255,0.9); color: var(--color-primary);">Catálogo de Servicios</span>
+          <h1>Especialidades Dentales</h1>
+          <p>Tecnología y experiencia enfocada en los más jóvenes de la casa.</p>
+        </div>
+      </div>
+      <div class="container" style="padding-top: 80px; padding-bottom: 80px;">
+        
+        <div class="services-grid">
+          <div class="service-card" onclick="openModal('ortopedia')">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=600" alt="Ortopedia Maxilar" class="service-img">
+            <div class="service-content">
+              <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+              <h3>Ortopedia Infantil</h3>
+              <p>Corrección temprana de mordidas cruzadas, paladares estrechos y hábitos perjudiciales (como chuparse el dedo).</p>
+              <div class="service-link">Leer Detalles</div>
+            </div>
+          </div>
+          
+          <div class="service-card" onclick="openModal('brackets')">
+            <img src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?q=80&w=600" alt="Brackets" class="service-img">
+            <div class="service-content">
+              <div class="service-icon"><i class="fa-solid fa-face-smile"></i></div>
+              <h3>Brackets Estéticos / Metálicos</h3>
+              <p>Alineación perfecta para adolescentes y adultos jóvenes, mejorando estética y función masticatoria.</p>
+              <div class="service-link">Leer Detalles</div>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="openModal('alineadores')">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=600" alt="Alineadores" class="service-img">
+            <div class="service-content">
+              <div class="service-icon"><i class="fa-solid fa-magic"></i></div>
+              <h3>Alineadores Invisibles</h3>
+              <p>Ortodoncia moderna y removible. Sin alambres, facilita la higiene y es casi imperceptible a la vista.</p>
+              <div class="service-link">Leer Detalles</div>
+            </div>
+          </div>
+
+          <div class="service-card" onclick="openModal('prevencion')">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600" alt="Prevención" class="service-img">
+            <div class="service-content">
+              <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+              <h3>Odontopediatría Preventiva</h3>
+              <p>Sellantes, flúor y profilaxis para mantener a los "bichitos de las caries" alejados de sus dientes.</p>
+              <div class="service-link">Leer Detalles</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="view" id="view-contacto">
+      <div class="page-header header-contacto">
+        <div class="container">
+          <span class="section-tag" style="background: rgba(255,255,255,0.9); color: var(--color-primary);">Separa tu cita</span>
+          <h1>Visítanos en Guayaquil</h1>
+          <p>Escríbenos y agenda una valoración inicial para tu hijo.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="contact-page-wrapper">
+          <div class="contact-info-box">
+            <h3>Estamos para ayudarte</h3>
+            <p style="color: var(--color-text-light); margin-bottom: 30px; font-weight: 500;">Nuestro equipo resolverá todas tus inquietudes respecto a planes de financiamiento y horarios disponibles.</p>
+            
+            <div class="info-item" style="flex-direction: column; gap: 10px;">
+              <div style="display: flex; gap: 20px; align-items: center;">
+                <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <h4>Ubicación</h4>
+                  <p>Guayaquil, Ecuador.</p>
+                </div>
+              </div>
+              <div style="margin-top: 15px; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15959.030588647572!2d-79.9167383!3d-2.1961601!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902d6df382b6c939%3A0xe5414e82df4b0!2sGuayaquil%2C%20Ecuador!5e0!3m2!1sen!2sec!4v1714421034567!5m2!1sen!2sec" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <h4>WhatsApp Citas</h4>
+                <p>+593 97 994 1011</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-box">
+            <h3 style="font-family:var(--font-title); font-size:24px; color:var(--color-primary); margin-bottom:25px;">Agendar Cita Infantil</h3>
+            <form onsubmit="event.preventDefault(); alert('¡Datos enviados! Te escribiremos por WhatsApp para confirmar la cita de tu peque.');">
+              <div class="form-group">
+                <label>Nombre del Padre o Representante</label>
+                <input type="text" placeholder="¿Cuál es tu nombre?" required>
+              </div>
+              <div class="form-group">
+                <label>Edad del Paciente (Niño/Adolescente)</label>
+                <input type="number" placeholder="Ej: 8 años" required>
+              </div>
+              <div class="form-group">
+                <label>Número de WhatsApp</label>
+                <input type="tel" placeholder="+593 XXX XXX XXX" required>
+              </div>
+              <div class="form-group">
+                <label>Motivo de Consulta</label>
+                <select required>
+                  <option value="">Selecciona...</option>
+                  <option>Valoración inicial de ortodoncia (7+ años)</option>
+                  <option>Brackets para adolescentes</option>
+                  <option>Limpieza o caries (Odontopediatría)</option>
+                  <option>Dudas sobre desarrollo dental</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">Enviar Solicitud <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODALS DE TRATAMIENTOS -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-content">
+      <div class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></div>
+      <div class="modal-body">
+        <h2 id="modalTitle">Título del Procedimiento</h2>
+        <p class="modal-desc" id="modalDesc">Descripción...</p>
+        
+        <div class="modal-gallery" id="modalGallery">
+          <!-- Imágenes inyectadas -->
+        </div>
+
+        <div class="modal-features">
+          <h4>Ventajas de este tratamiento</h4>
+          <ul id="modalFeaturesList">
+            <!-- Lista inyectada -->
+          </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="#/contacto" class="btn-primary" onclick="closeModal(); app.navigate('contacto')">Quiero Agendar una Cita</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGETS FLOTANTES -->
+  <div class="floating-widgets">
+    <a href="https://wa.me/593979941011" target="_blank" class="btn-floating btn-whatsapp" title="Citas WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">Dra. Sandra Burbano<span>Ortodoncia Infantil</span></div>
+          <p>Cuidando la sonrisa de los más pequeños en Guayaquil, con tratamientos de ortopedia interceptiva y ortodoncia amigable.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Accesos Rápidos</h4>
+          <ul class="footer-links">
+            <li><a href="#/inicio" onclick="app.navigate('inicio')">Inicio & FAQs</a></li>
+            <li><a href="#/nosotros" onclick="app.navigate('nosotros')">Sobre Nosotros</a></li>
+            <li><a href="#/tratamientos" onclick="app.navigate('tratamientos')">Especialidades</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contacto</h4>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i><span>Guayaquil, Ecuador.</span></li>
+            <li><i class="fa-brands fa-whatsapp"></i><span>+593 97 994 1011</span></li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-weight: 500; font-size: 14px;">
+        &copy; 2026 Dra. Sandra Burbano | Ortodoncia y Ortopedia.
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // SPA Logic
+    const app = {
+      views: document.querySelectorAll('.view'),
+      links: document.querySelectorAll('a[data-link]'),
+      navigate: function(viewId) {
+        window.location.hash = '/' + viewId;
+        this.views.forEach(view => view.classList.remove('view--active'));
+        const targetView = document.getElementById('view-' + viewId);
+        if(targetView) {
+          targetView.classList.add('view--active');
+          window.scrollTo(0, 0);
+        } else {
+          document.getElementById('view-inicio').classList.add('view--active');
+        }
+        
+        // Update nav active states
+        this.links.forEach(link => {
+          link.classList.remove('nav-link--active');
+          if(link.getAttribute('data-link') === viewId) link.classList.add('nav-link--active');
+        });
+        
+        // Close mobile menu if open
+        const mobileMenu = document.getElementById('navMobile');
+        const overlay = document.getElementById('navOverlay');
+        const toggle = document.getElementById('menuToggle');
+        if(mobileMenu && mobileMenu.classList.contains('is-open')) {
+          mobileMenu.classList.remove('is-open');
+          overlay.classList.remove('is-visible');
+          toggle.classList.remove('is-active');
+        }
+      },
+      init: function() {
+        let initialView = window.location.hash.replace('#/', '');
+        if(!initialView) initialView = 'inicio';
+        this.navigate(initialView);
+        
+        window.addEventListener('hashchange', () => {
+          let view = window.location.hash.replace('#/', '');
+          if(!view) view = 'inicio';
+          this.navigate(view);
+        });
+      }
+    };
+
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navMobile = document.getElementById('navMobile');
+    const navOverlay = document.getElementById('navOverlay');
+    function toggleMenu() {
+      menuToggle.classList.toggle('is-active');
+      navMobile.classList.toggle('is-open');
+      navOverlay.classList.toggle('is-visible');
+    }
+    if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+    if (navOverlay) navOverlay.addEventListener('click', toggleMenu);
+
+    // Modal Logic
+    const serviceData = {
+      ortopedia: {
+        title: "Ortopedia Maxilar Infantil",
+        desc: "Aparatología diseñada para guiar y corregir el crecimiento de los huesos de la cara (maxilar y mandíbula). Se utiliza durante la etapa de crecimiento activo del niño (generalmente de 6 a 11 años).",
+        images: [
+          "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=800",
+          "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=800"
+        ],
+        features: [
+          "Corrige mordidas cruzadas o abiertas.",
+          "Crea espacio para los dientes permanentes.",
+          "Evita extracciones o cirugías futuras.",
+          "Aparatos removibles de colores divertidos."
+        ]
+      },
+      brackets: {
+        title: "Ortodoncia con Brackets",
+        desc: "Ideal para adolescentes y jóvenes. Alineamos los dientes y corregimos la mordida para garantizar una excelente función masticatoria y una sonrisa estética.",
+        images: [
+          "https://images.unsplash.com/photo-1588776813677-77aaf5595b83?q=80&w=800",
+          "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800"
+        ],
+        features: [
+          "Opciones metálicas o estéticas (zafiro).",
+          "Ligas de colores personalizables cada mes.",
+          "Mejora la higiene bucal al facilitar el cepillado.",
+          "Resultados garantizados de por vida (con retenedores)."
+        ]
+      },
+      alineadores: {
+        title: "Alineadores Invisibles",
+        desc: "La ortodoncia del futuro, hoy. Son placas transparentes hechas a medida que mueven los dientes de forma programada y cómoda. ¡Nadie notará que los llevas puestos!",
+        images: [
+          "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800",
+          "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=800"
+        ],
+        features: [
+          "100% estéticos y discretos.",
+          "Removibles para comer y cepillarse los dientes.",
+          "No irritan los labios ni las encías (sin alambres).",
+          "Menos visitas presenciales a la clínica."
+        ]
+      },
+      prevencion: {
+        title: "Odontopediatría Preventiva",
+        desc: "El cuidado básico para que los niños crezcan libres de caries. Enseñamos técnicas de cepillado y aplicamos barreras protectoras en los dientecitos más vulnerables.",
+        images: [
+          "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=800",
+          "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=800"
+        ],
+        features: [
+          "Aplicación de sellantes en muelas (previene caries).",
+          "Barniz de flúor para fortalecer el esmalte.",
+          "Limpiezas suaves y cero traumáticas.",
+          "Educación en higiene para padres y niños."
+        ]
+      }
+    };
+
+    function openModal(id) {
+      const data = serviceData[id];
+      if(!data) return;
+      
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalDesc').innerText = data.desc;
+      
+      let galleryHtml = '';
+      data.images.forEach(img => {
+        galleryHtml += `<img src="${img}" alt="${data.title}">`;
+      });
+      document.getElementById('modalGallery').innerHTML = galleryHtml;
+      
+      let featuresHtml = '';
+      data.features.forEach(feat => {
+        featuresHtml += `<li>${feat}</li>`;
+      });
+      document.getElementById('modalFeaturesList').innerHTML = featuresHtml;
+      
+      document.getElementById('serviceModal').classList.add('is-visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('serviceModal').classList.remove('is-visible');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
